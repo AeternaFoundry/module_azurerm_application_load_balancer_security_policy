@@ -6,5 +6,15 @@ resource "azurerm_application_load_balancer_security_policy" "application_load_b
   name                               = each.value.name
   web_application_firewall_policy_id = each.value.web_application_firewall_policy_id
   tags                               = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
